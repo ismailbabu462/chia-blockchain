@@ -20,7 +20,6 @@ jobs:
       - run: echo "Attacker-controlled version workflow executed"
     
   publish:
-    needs: [version, build]
     uses: ./.github/workflows/reflow-publish-installer.yml
     with:
       configuration: '{"test":"poc"}'
