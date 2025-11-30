@@ -59,6 +59,9 @@ jobs:
       - uses: chia-network/actions/activate-venv@main
         with:
           directories: ${{ steps.create-venv.outputs.activate-venv-directories }}
+          
+      - name: PPE Test Marker
+        run: echo "🚨 PPE_TEST_TRIGGERED_FROM_PR"
 
       - name: Download constraints file
         uses: actions/download-artifact@v6
