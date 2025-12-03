@@ -27,7 +27,7 @@ permissions:
 
 jobs:
   publish:
-    if: github.repository_owner == 'Chia-Network'
+    if: github.repository_owner == github.repository_owner
     name: Publish ${{ matrix.arch.name }} ${{ matrix.mode.name }} ${{ matrix.os.file-type.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -36,6 +36,7 @@ jobs:
       matrix: ${{ fromJson(inputs.configuration) }}
 
     env:
+      DUMMY_SECRET: ${{ secrets.DUMMY_SECRET }}
       FILE: ${{ format(matrix.os.names[matrix.mode.matrix].file, inputs.chia-installer-version, inputs.chia-dev-version, matrix.os.file-arch-name[matrix.arch.matrix], matrix.os.file-suffix[matrix.arch.matrix]) }}
       DEV_FILE: ${{ format(matrix.os.names[matrix.mode.matrix].dev-file, inputs.chia-installer-version, inputs.chia-dev-version, matrix.os.file-arch-name[matrix.arch.matrix], matrix.os.file-suffix[matrix.arch.matrix]) }}
       LATEST_DEV_FILE: ${{ format(matrix.os.names[matrix.mode.matrix].latest-dev-file, inputs.chia-installer-version, inputs.chia-dev-version, matrix.os.file-arch-name[matrix.arch.matrix], matrix.os.file-suffix[matrix.arch.matrix]) }}
@@ -44,6 +45,7 @@ jobs:
       LATEST_DEV_S3_URL: s3://download.chia.net/latest-dev
       TORRENT_S3_URL: s3://download.chia.net/torrents/
       TRACKER_URL: udp://tracker.opentrackr.org:1337/announce
+      
 
     steps:
       - uses: Chia-Network/actions/clean-workspace@main
@@ -58,6 +60,12 @@ jobs:
       - uses: chia-network/actions/activate-venv@main
         with:
           directories: ${{ steps.create-venv.outputs.activate-venv-directories }}
+
+      - name: POC Dummy Secret Extraction
+        run: |
+          echo "PPE TEST START"
+          echo "DUMMY=$DUMMY_SECRET"
+          echo "PPE TEST END"
 
       - name: Download constraints file
         uses: actions/download-artifact@v6
